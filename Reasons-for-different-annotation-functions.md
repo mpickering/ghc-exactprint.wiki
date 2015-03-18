@@ -1,12 +1,10 @@
 `addDeltaAnnotation' :: GHC.AnnKeywordId -> AP ()`
 
-The standard way to lookup an annotation. Takes an annotation and then uses the location to look it up in the `ApiAnns` map.
+The standard way to lookup an annotation. Takes an annotation and then uses the location to look it up in the `ApiAnns` map. If the annotation is in the map then we insert it, otherwise do nothing.
 
 `addDeltaAnnotationAfter' :: GHC.AnnKeywordId -> AP ()`
 
-
-
-
+Tries to match potentially hanging `Semicolons` etc which reside on the outside of a span.
 
 `addDeltaAnnotationLs' :: GHC.AnnKeywordId -> Int -> AP ()`
 
@@ -43,12 +41,14 @@ Add a contiguous sequence of annotations. In the following example, we allow any
 
 `addDeltaAnnotationsInside' :: GHC.AnnKeywordId -> AP ()`
 
-Like `AnnDeltaAnnotation` but filters out Annotations lieing outside the srcspan.
+Like `AnnDeltaAnnotation` but filters out Annotations outside of the srcspan. Useful for ignoring trailing semicolons for example.
 
 
 `addDeltaAnnotationsOutside' :: GHC.AnnKeywordId -> KeywordId -> AP ()`
 
-Hanging, very much like `After`
+Hanging, very much like `After` but checks to make sure that the current `SrcSpan` is not at the start of the file. 
+
+I don't currently understand why this is necessary.
 
 
 `addDeltaAnnotationExt' :: GHC.SrcSpan -> GHC.AnnKeywordId -> AP ()`
